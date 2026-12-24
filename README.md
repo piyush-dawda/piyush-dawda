@@ -1,28 +1,47 @@
-# Hi, I'm Piyush 👋
+<p align="center">
+  <img src="assets/header.svg" width="100%" alt="Hi, I'm Piyush Dawda. Full stack developer and Senior Software Engineer in Pune, India.">
+</p>
 
-I'm a full stack developer from Pune, India, working as a Senior Software Engineer
-at **Pattern Technologies**, an e-commerce company.
-I build web apps from start to finish: the screens people use, the servers
-behind them, and the databases that store the data.
+<p align="center">
+  I build web apps from start to finish at <b>Pattern Technologies</b>, an e-commerce company:
+  the screens people use, the servers behind them, and the databases that store the data.
+</p>
 
-### What I work with
-- **Front end:** React, TypeScript, JavaScript
-- **Back end:** Node.js, REST APIs
-- **Data:** MySQL, PostgreSQL, Redis
-- **Cloud and tools:** AWS, Docker, Git, GitHub Actions
+<p align="center">
+  <a href="https://www.linkedin.com/in/piyush-dawda"><img src="assets/linkedin.svg" height="44" alt="Connect on LinkedIn"></a>
+</p>
 
-### What I'm doing now
-- Learning Python and building with AI
-- Using AI tools to plan, build and review code faster
+<h2 align="center">🧰 My toolbox</h2>
 
-### About my work here
-Most of my professional work is in private company projects, so you won't
-see it on this page. I'm happy to talk about it.
+<p align="center">
+  <b>🎨 What people see</b><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/frontend-dark.svg"><img src="assets/frontend-light.svg" height="44" alt="React, TypeScript, JavaScript, HTML, CSS"></picture>
+</p>
 
-### Say hello
-[LinkedIn](https://www.linkedin.com/in/piyush-dawda)
+<p align="center">
+  <b>⚙️ What runs behind it</b><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/backend-dark.svg"><img src="assets/backend-light.svg" height="44" alt="Node.js, MySQL, PostgreSQL, Redis"></picture>
+</p>
 
-⚡ I love unplanned road trips. The best places are the ones you didn't plan to find.
+<p align="center">
+  <b>☁️ How it gets online</b><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cloud-dark.svg"><img src="assets/cloud-light.svg" height="44" alt="AWS, Docker, Git, GitHub Actions"></picture>
+</p>
+
+<p align="center">
+  <b>🌱 Learning now</b><br>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/learning-dark.svg"><img src="assets/learning-light.svg" height="44" alt="Python"></picture>
+</p>
+
+<h2 align="center">🚀 What I'm up to</h2>
+
+- 🤖 &nbsp;Building with **AI**, and using it to plan, build and review code faster
+- 🐍 &nbsp;Learning **Python**
+- 🔒 &nbsp;Most of my work is in private company projects, so you won't see it here. **Ask me about it!**
+
+<p align="center">
+  <img src="assets/road-trip.svg" width="100%" alt="A small car on a road trip at sunset, with the words: the best places are the ones you didn't plan to find.">
+</p>
 
 <!--
 Notes (hidden on the page, but anyone can read them in the file):
