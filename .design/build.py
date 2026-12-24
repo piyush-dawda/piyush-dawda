@@ -1,7 +1,7 @@
 """Makes the profile picture, in a dark and a light version.
 Run from the repo folder: python3 .design/build.py
 Change the words in the part called WORDS, then run it again."""
-import math, pathlib, random, re
+import base64, math, pathlib, random, re
 
 # ---------- WORDS ----------
 NAME = 'Piyush Dawda'
@@ -21,6 +21,7 @@ THEMES = {
    tint='#0b1030', ta='.50', edge='#ffffff', ea='.20', ink='#ffffff', soft='#e6e9ff', mute='#bcc3ea', q='#8fe9ff', ac='#b9a7ff', chip='#ffffff', ca='.13', star='1', node='#141938', rail='#ffffff'),
  'light': dict(sky=['#7cc0f5', '#a9d8fb', '#d8ecfb', '#fde7cf', '#fff3df'], sun='#fff6d6', glow='#ffe0a0', m=['#b5cbe6', '#8fb0d3', '#6c98b8', '#4d8590', '#2f6b63'], pine='#1f514b', road='#5b6475', dash='#ffffff',
    tint='#ffffff', ta='.62', edge='#ffffff', ea='.85', ink='#0f1b3d', soft='#1f2c55', mute='#44517a', q='#0b6a86', ac='#5b3fd1', chip='#1e2a5a', ca='.09', star='0', node='#ffffff', rail='#1e2a5a')}
+PHOTO = base64.b64encode(pathlib.Path('.design/photo.jpg').read_bytes()).decode()
 W, H = 840, 1120
 SANS = '-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif'
 MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace'
@@ -61,7 +62,7 @@ def build(theme, p):
     def card(x, y, w, h, r=24): cards.append((x, y, w, h, r))
     # who
     card(232, 74, 584, 176, 28)
-    b += f'<g transform="translate(324 162)"><circle class="ring" r="62" fill="none" stroke="url(#acc)" stroke-width="4" stroke-dasharray="292 98" stroke-linecap="round"/><circle r="52" fill="url(#acc)"/><text y="16" text-anchor="middle" font-size="44" font-weight="800" letter-spacing="-1" fill="#fff">PD</text></g>'
+    b += f'<g transform="translate(324 162)"><circle class="ring" r="62" fill="none" stroke="url(#acc)" stroke-width="4" stroke-dasharray="292 98" stroke-linecap="round"/><circle r="54" fill="#fff"/><image x="-54" y="-54" width="108" height="108" preserveAspectRatio="xMidYMin slice" clip-path="url(#face)" href="data:image/jpeg;base64,{PHOTO}"/></g>'
     b += text(408, 142, 48, p['ink'], NAME, 800, extra='letter-spacing="-1.4"')+text(410, 178, 24, p['soft'], ROLE, 500)
     x = 410
     for c in CHIPS:
@@ -103,7 +104,7 @@ def build(theme, p):
 <defs><linearGradient id="sky" x2="0" y2="1">{stops}</linearGradient><radialGradient id="halo"><stop offset="0" stop-color="{p['glow']}" stop-opacity=".75"/><stop offset="1" stop-color="{p['glow']}" stop-opacity="0"/></radialGradient>
 <linearGradient id="acc" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#e879a6"/></linearGradient>
 <linearGradient id="shine" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="beam"><stop offset="0" stop-color="#ffe9b0" stop-opacity="{beam}"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
-<filter id="blur" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="16"/></filter><clipPath id="all"><rect width="{W}" height="{H}" rx="30"/></clipPath><clipPath id="cards">{clip}</clipPath><g id="scene">{scene(p)}</g></defs>
+<filter id="blur" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="16"/></filter><clipPath id="all"><rect width="{W}" height="{H}" rx="30"/></clipPath><clipPath id="face"><circle r="54"/></clipPath><clipPath id="cards">{clip}</clipPath><g id="scene">{scene(p)}</g></defs>
 <style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}</style>
 <g clip-path="url(#all)"><use href="#scene" xlink:href="#scene"/>{road}<g clip-path="url(#cards)"><g filter="url(#blur)"><use href="#scene" xlink:href="#scene"/></g></g>{glass}{b}{car}
 <text x="{W/2}" y="46" text-anchor="middle" font-size="22" font-weight="600" fill="{p['ink']}">{QUOTE}</text></g></svg>''')
