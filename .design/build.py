@@ -47,7 +47,7 @@ def scene(p):
     r = random.Random(4); s = p['sky']
     out = f'<rect width="{W}" height="{H}" fill="url(#sky)"/>'
     if p['star'] == '1': out += ''.join(f'<circle cx="{r.uniform(0, W):.0f}" cy="{r.uniform(0, 330):.0f}" r="{r.choice([.8, 1.1, 1.5])}" fill="#fff" opacity="{r.uniform(.35, .95):.2f}"/>' for _ in range(90))
-    out += '<circle cx="150" cy="222" r="260" fill="url(#halo)"/><circle cx="150" cy="222" r="42" fill="'+p['sun']+'"/>'
+    out += '<circle cx="738" cy="92" r="260" fill="url(#halo)"/><circle cx="738" cy="72" r="40" fill="'+p['sun']+'"/>'
     out += peaks(352, 125, 190, p['m'][0], 3)+peaks(480, 150, 230, p['m'][1], 8)+ridge(520, [(26, 90, .4), (10, 37, 2)], p['m'][2])+ridge(690, [(34, 130, 2), (12, 45, .5)], p['m'][3])+ridge(900, [(26, 110, .2), (9, 40, 1)], p['m'][4])
     return out + pines(1000, p['pine'], 6, 46, 40, 104)
 def icons(key, x, y, size):
@@ -61,12 +61,19 @@ def build(theme, p):
     cards, b, css = [], '', ''
     def card(x, y, w, h, r=24): cards.append((x, y, w, h, r))
     # who
-    card(232, 74, 584, 176, 28)
-    b += f'<g transform="translate(324 162)"><circle class="ring" r="62" fill="none" stroke="url(#acc)" stroke-width="4" stroke-dasharray="292 98" stroke-linecap="round"/><circle r="54" fill="#fff"/><image x="-54" y="-54" width="108" height="108" preserveAspectRatio="xMidYMin slice" clip-path="url(#face)" href="data:image/jpeg;base64,{PHOTO}"/></g>'
-    b += text(408, 142, 48, p['ink'], NAME, 800, extra='letter-spacing="-1.4"')+text(410, 178, 24, p['soft'], ROLE, 500)
-    x = 410
+    card(24, 74, 792, 176, 28)
+    b += f'<g transform="translate(122 162)"><circle class="ring" r="75" fill="none" stroke="url(#acc)" stroke-width="4.5" stroke-dasharray="353 118" stroke-linecap="round"/><circle r="66" fill="#fff"/><image x="-66" y="-66" width="132" height="132" preserveAspectRatio="xMidYMin slice" clip-path="url(#face)" href="data:image/jpeg;base64,{PHOTO}"/></g>'
+    b += text(222, 143, 58, p['ink'], NAME, 800, extra='letter-spacing="-1.8"')+text(225, 180, 26, p['soft'], ROLE, 500)
+    x = 224
     for c in CHIPS:
-        w = len(c)*9.6+32; b += f'<rect x="{x}" y="196" width="{w:.0f}" height="35" rx="17.5" fill="{p["chip"]}" fill-opacity="{p["ca"]}"/>'+text(f'{x+w/2:.0f}', 220, 18, p['ink'], c, 600, extra='text-anchor="middle"'); x += w+10
+        w = len(c)*9.6+32; b += f'<rect x="{x}" y="198" width="{w:.0f}" height="35" rx="17.5" fill="{p["chip"]}" fill-opacity="{p["ca"]}"/>'+text(f'{x+w/2:.0f}', 222, 18, p['ink'], c, 600, extra='text-anchor="middle"'); x += w+10
+    # small AI network
+    net = [[(638, 162+(k-(n-1)/2)*38) for k in range(n)] if c == 0 else [(638+c*50, 162+(k-(n-1)/2)*38) for k in range(n)] for c, n in enumerate((2, 4, 3, 1))]
+    links = [(u, v) for A, B in zip(net, net[1:]) for u in A for v in B]
+    b += ''.join(f'<path d="M{u[0]} {u[1]:.0f}L{v[0]} {v[1]:.0f}" stroke="{p["rail"]}" stroke-opacity=".26" stroke-width="1.4"/>' for u, v in links)
+    b += ''.join(f'<path class="pu" pathLength="100" d="M{u[0]} {u[1]:.0f}L{v[0]} {v[1]:.0f}" style="animation-delay:{(k*7%10)*.4:.1f}s"/>' for k, (u, v) in enumerate(links) if k % 3 == 0)
+    b += ''.join(f'<circle cx="{x}" cy="{y:.0f}" r="8" fill="{p["node"]}" stroke="{("#22d3ee", "#60a5fa", "#a78bfa", "#e879a6")[c]}" stroke-width="3.5"/>' for c, col in enumerate(net) for x, y in col)
+    css += f'.pu{{fill:none;stroke:{p["q"]};stroke-width:2.6;stroke-linecap:round;stroke-dasharray:14 200;stroke-dashoffset:15;animation:pl 4s linear infinite}}@keyframes pl{{45%,100%{{stroke-dashoffset:-101}}}}'
     # tiles
     for i, (big, small) in enumerate(TILES):
         x = 24+i*201; card(x, 270, 189, 104, 22); b += text(x+20, 316, 30, p['ink'], big, 800, extra='letter-spacing="-.5"')+text(x+20, 348, 19, p['mute'], small, 500)
@@ -74,7 +81,7 @@ def build(theme, p):
     card(24, 392, 536, 372); T = 18; y = 420
     b += f'<circle class="dot" cx="50" cy="425" r="6" fill="#4ade80"/>'+text(66, 432, 20, p['mute'], 'Ask me', 600); y = 438
     for i, (k, t) in enumerate(CHAT):
-        y += (46 if i else 40) if k == 'q' else 34; a = 2+i*7
+        y += (46 if i else 40) if k == 'q' else 34; a = 1+i*4
         css += f'@keyframes l{i}{{0%,{a}%{{opacity:0}}{a+2}%,95%{{opacity:1}}98%,100%{{opacity:0}}}}.l{i}{{animation:l{i} {T}s infinite}}'
         b += f'<g class="l{i}">'+(text(48, y, 21, p['q'], '&gt; '+t, 600, 'm') if k == 'q' else text(73, y, 23, p['ink'], t, 600))+'</g>'
     b += f'<rect class="ca" x="73" y="{y+14}" width="11" height="22" rx="2" fill="{p["ac"]}"/>'
@@ -104,7 +111,7 @@ def build(theme, p):
 <defs><linearGradient id="sky" x2="0" y2="1">{stops}</linearGradient><radialGradient id="halo"><stop offset="0" stop-color="{p['glow']}" stop-opacity=".75"/><stop offset="1" stop-color="{p['glow']}" stop-opacity="0"/></radialGradient>
 <linearGradient id="acc" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#e879a6"/></linearGradient>
 <linearGradient id="shine" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="beam"><stop offset="0" stop-color="#ffe9b0" stop-opacity="{beam}"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
-<filter id="blur" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="16"/></filter><clipPath id="all"><rect width="{W}" height="{H}" rx="30"/></clipPath><clipPath id="face"><circle r="54"/></clipPath><clipPath id="cards">{clip}</clipPath><g id="scene">{scene(p)}</g></defs>
+<filter id="blur" x="0" y="0" width="1" height="1"><feGaussianBlur stdDeviation="16"/></filter><clipPath id="all"><rect width="{W}" height="{H}" rx="30"/></clipPath><clipPath id="face"><circle r="66"/></clipPath><clipPath id="cards">{clip}</clipPath><g id="scene">{scene(p)}</g></defs>
 <style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}</style>
 <g clip-path="url(#all)"><use href="#scene" xlink:href="#scene"/>{road}<g clip-path="url(#cards)"><g filter="url(#blur)"><use href="#scene" xlink:href="#scene"/></g></g>{glass}{b}{car}
 <text x="{W/2}" y="46" text-anchor="middle" font-size="22" font-weight="600" fill="{p['ink']}">{QUOTE}</text></g></svg>''')
