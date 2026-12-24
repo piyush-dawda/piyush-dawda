@@ -1,4 +1,4 @@
-"""Makes the profile picture, in a dark and a light version.
+"""Makes the profile picture: assets/profile.svg
 Run from the repo folder: python3 .design/build.py
 Change the words in the part called WORDS, then run it again."""
 import base64, math, pathlib, random, re
@@ -16,6 +16,7 @@ SKILLS = [('Front end', 'frontend', []), ('Back end and data', 'backend', []), (
 QUOTE = "The best places are the ones you didn't plan to find"
 
 # ---------- COLOURS ----------
+USE = 'light'   # 'light' is morning blue, 'dark' is evening purple
 THEMES = {
  'dark': dict(sky=['#070b1d', '#1b1f52', '#5b3a86', '#d9775f', '#f7b27a'], sun='#ffe3a3', glow='#ffb072', m=['#5a4a8c', '#3f3673', '#2a2658', '#191a40', '#0e1129'], pine='#090c20', road='#141730', dash='#ffd59a',
    tint='#0b1030', ta='.50', edge='#ffffff', ea='.20', ink='#ffffff', soft='#e6e9ff', mute='#bcc3ea', q='#8fe9ff', ac='#b9a7ff', chip='#ffffff', ca='.13', star='1', node='#141938', rail='#ffffff'),
@@ -107,7 +108,7 @@ def build(theme, p):
 .car{animation:go 17s linear infinite}@keyframes go{from{transform:translateX(-240px)}to{transform:translateX(880px)}}.d{animation:ds 1.3s linear infinite}@keyframes ds{to{stroke-dashoffset:-58}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}.car{transform:translateX(360px)}}'''.replace('@q', p['q'])
     beam = '.45' if theme == 'dark' else '0'
-    pathlib.Path(f'assets/profile-{theme}.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t"><title id="t">{NAME}, {ROLE}</title>
+    pathlib.Path('assets/profile.svg').write_text(f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t"><title id="t">{NAME}, {ROLE}</title>
 <defs><linearGradient id="sky" x2="0" y2="1">{stops}</linearGradient><radialGradient id="halo"><stop offset="0" stop-color="{p['glow']}" stop-opacity=".75"/><stop offset="1" stop-color="{p['glow']}" stop-opacity="0"/></radialGradient>
 <linearGradient id="acc" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#818cf8"/><stop offset="1" stop-color="#e879a6"/></linearGradient>
 <linearGradient id="shine" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="beam"><stop offset="0" stop-color="#ffe9b0" stop-opacity="{beam}"/><stop offset="1" stop-color="#ffe9b0" stop-opacity="0"/></linearGradient>
@@ -115,4 +116,4 @@ def build(theme, p):
 <style>text{{font-family:{SANS}}}.m{{font-family:{MONO}}}{css}</style>
 <g clip-path="url(#all)"><use href="#scene" xlink:href="#scene"/>{road}<g clip-path="url(#cards)"><g filter="url(#blur)"><use href="#scene" xlink:href="#scene"/></g></g>{glass}{b}{car}
 <text x="{W/2}" y="46" text-anchor="middle" font-size="22" font-weight="600" fill="{p['ink']}">{QUOTE}</text></g></svg>''')
-for name, palette in THEMES.items(): build(name, palette)
+build(USE, THEMES[USE])

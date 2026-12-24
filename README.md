@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg">
-    <img src="assets/profile-light.svg" width="840" alt="Piyush Dawda, Senior Software Engineer at Pattern Technologies in Pune, India. Glass cards over a mountain road. Full stack web apps, AWS cloud systems, AI in daily work, learning Python. What do you build? Full stack web apps for e-commerce. How do you use AI? To plan, build, test and review faster. I check the work and decide. The best places are the ones you didn't plan to find.">
-  </picture>
+  <img src="assets/profile.svg" width="840" alt="Piyush Dawda, Senior Software Engineer at Pattern Technologies in Pune, India. Glass cards over a mountain road. Full stack web apps, AWS cloud systems, AI in daily work, learning Python. What do you build? Full stack web apps for e-commerce. How do you use AI? To plan, build, test and review faster. I check the work and decide. The best places are the ones you didn't plan to find.">
 </p>
 
 <p align="center">
